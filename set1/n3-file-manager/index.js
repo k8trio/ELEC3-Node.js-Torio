@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
  
+// all files live inside the "files" folder next to this program
 const filesFolder = path.join(__dirname, 'files');
 if (!fs.existsSync(filesFolder)) {
   fs.mkdirSync(filesFolder);
@@ -31,6 +32,25 @@ function readFile(name) {
   console.log(fs.readFileSync(filePath, 'utf8'));
 }
  
+function updateFile(name, content) {
+  const filePath = path.join(filesFolder, name);
+  if (!fs.existsSync(filePath)) {
+    console.log('Error: ' + name + ' does not exist.');
+    return;
+  }
+  fs.appendFileSync(filePath, '\n' + content);
+  console.log('Updated: ' + name);
+}
+ 
+function deleteFile(name) {
+  const filePath = path.join(filesFolder, name);
+  if (!fs.existsSync(filePath)) {
+    console.log('Error: ' + name + ' does not exist.');
+    return;
+  }
+  fs.unlinkSync(filePath);
+  console.log('Deleted: ' + name);
+}
  
 function listFiles() {
   const allFiles = fs.readdirSync(filesFolder);
