@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "n1-setup",
   "version": "1.0.0",
   "description": "nodejs",
