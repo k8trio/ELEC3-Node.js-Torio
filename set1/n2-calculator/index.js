@@ -10,7 +10,7 @@ const { formatResult } = require('./formatter');
 const operation = process.argv[2];
 const numbers = process.argv.slice(3).map(Number);   // turn text into numbers
  
-console.log('Calculator run by: ' + os.userInfo().username);
+console.log('Calculator run by: ' + os.userInfo().username); //yung name ng user sa laptop
  
 const validOperations = ['add', 'subtract', 'multiply', 'divide', 'average'];
  
