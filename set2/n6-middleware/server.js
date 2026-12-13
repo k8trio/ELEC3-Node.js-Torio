@@ -14,6 +14,11 @@ let students = [
   { id: 3, name: 'Pedro Reyes', course: 'BSCS' },
 ];
 let nextId = 4;
+
+function logger(req, res, next) {
+  console.log(`[${new Date().toLocaleString()}] ${req.method} ${req.url}`);
+  next();
+}
  
 // helper: send a JSON response
 function sendJSON(res, status, data) {
