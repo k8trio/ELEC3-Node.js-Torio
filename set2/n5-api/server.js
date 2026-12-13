@@ -7,6 +7,7 @@ const http = require('http');
  
 const PORT = 8000;
  
+// data is kept in an array (no database needed)
 let students = [
   { id: 1, name: 'Juan Dela Cruz', course: 'BSIT' },
   { id: 2, name: 'Maria Santos', course: 'BSIT' },
@@ -14,11 +15,13 @@ let students = [
 ];
 let nextId = 4;
  
+// helper: send a JSON response
 function sendJSON(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify(data));
 }
  
+// helper: read the request body and return it as an object
 function readBody(req, callback) {
   let body = '';
   req.on('data', (chunk) => {
@@ -34,6 +37,7 @@ function readBody(req, callback) {
 }
  
 const server = http.createServer((req, res) => {
+  // '/api/students/2'.split('/') -> ['', 'api', 'students', '2']
   const parts = req.url.split('/');
   const id = parts[3] ? Number(parts[3]) : null;
  
@@ -41,9 +45,11 @@ const server = http.createServer((req, res) => {
     return sendJSON(res, 404, { message: 'Route not found' });
   }
  
+  // GET /api/students
   if (req.method === 'GET' && id === null) {
     sendJSON(res, 200, students);
  
+  // GET /api/students/:id
   } else if (req.method === 'GET') {
     const student = students.find((s) => s.id === id);
     if (student) {
@@ -52,6 +58,7 @@ const server = http.createServer((req, res) => {
       sendJSON(res, 404, { message: 'Student not found' });
     }
  
+  // POST /api/students
   } else if (req.method === 'POST' && id === null) {
     readBody(req, (error, data) => {
       if (error || !data.name || !data.course) {
@@ -63,6 +70,7 @@ const server = http.createServer((req, res) => {
       sendJSON(res, 201, newStudent);
     });
  
+  // PUT /api/students/:id
   } else if (req.method === 'PUT' && id !== null) {
     const student = students.find((s) => s.id === id);
     if (!student) {
@@ -77,6 +85,7 @@ const server = http.createServer((req, res) => {
       sendJSON(res, 200, student);
     });
  
+  // DELETE /api/students/:id
   } else if (req.method === 'DELETE' && id !== null) {
     const student = students.find((s) => s.id === id);
     if (!student) {
