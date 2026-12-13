@@ -1,6 +1,6 @@
 // TORIO, NATHALIE KATE LALUAN
 // IV-BSIT-B
-// Activity: N5 - REST-style API (students)
+// Activity: N6 -  Middleware
 // December 2026    
 
 const http = require('http');

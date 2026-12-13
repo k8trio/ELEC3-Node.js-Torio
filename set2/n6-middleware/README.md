@@ -1,4 +1,4 @@
-# N5 - Students REST API
+# N6 - MIDDLEWARE
  
 A simple API built with the Node.js http module. Data is stored in an array.
 Run it with `node server.js` (port 8000).
