@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
     res.end('<h1>About Me</h1><p>BSIT student, learning Node.js</p>');
   } else if (req.url === '/contact') {
     res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end('<h1>Contact</h1><p>Email: yourname@example.com</p>');
+    res.end('<h1>Contact</h1><p>Email: nathalie@gmail.com</p><p>Phone: 09156782356</p>');
   } else {
     res.writeHead(404, { 'Content-Type': 'text/html' });
     res.end('<h1>404</h1><p>Page not found</p>');
